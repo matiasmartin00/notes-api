@@ -7,6 +7,8 @@
 *.dll
 *.so
 *.dylib
+bin/
+
 
 # Test binary, built with `go test -c`
 *.test
@@ -28,5 +30,12 @@ go.work.sum
 .env
 
 # Editor/IDE
-# .idea/
-# .vscode/
+.idea/
+.vscode/
+
+# SQLLite database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
