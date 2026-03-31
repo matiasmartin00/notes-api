@@ -1,0 +1,42 @@
+meta {
+  name: Create Note
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/notes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Buy groceries",
+    "content": "Milk, eggs, bread"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("noteId", res.body.id);
+  }
+}
+
+tests {
+  test("should return 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("should return note with id", function() {
+    expect(res.body.id).to.be.a('string');
+  });
+
+  test("should return note with title", function() {
+    expect(res.body.title).to.equal("Buy groceries");
+  });
+
+  test("should have completed false", function() {
+    expect(res.body.completed).to.equal(false);
+  });
+}

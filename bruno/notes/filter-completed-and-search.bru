@@ -1,0 +1,40 @@
+meta {
+  name: Filter Completed + Search
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/notes?completed=true&search=groceries
+  body: none
+  auth: none
+}
+
+params:query {
+  completed: true
+  search: groceries
+}
+
+tests {
+  test("should return 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("should return an array", function() {
+    expect(res.body).to.be.an('array');
+  });
+
+  test("all notes should be completed", function() {
+    res.body.forEach(note => {
+      expect(note.completed).to.equal(true);
+    });
+  });
+
+  test("results should match search term", function() {
+    const term = "groceries".toLowerCase();
+    res.body.forEach(note => {
+      const matches = note.title.toLowerCase().includes(term) || note.content.toLowerCase().includes(term);
+      expect(matches).to.equal(true);
+    });
+  });
+}

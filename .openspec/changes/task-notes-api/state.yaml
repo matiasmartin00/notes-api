@@ -1,0 +1,27 @@
+change: task-notes-api
+status: archived
+created: 2026-03-31
+archived: 2026-03-31
+phases:
+  explore: complete
+  propose: complete
+  spec: complete
+  design: complete
+  tasks: complete
+  apply: complete
+  verify: complete
+  archive: complete
+test_results:
+  total: 21
+  passed: 21
+  failed: 0
+  coverage: "79.4%"
+files_created: 9
+artifacts:
+  explore: "engram#5"
+  proposal: "engram#6"
+  spec: "engram#7"
+  design: "engram#8"
+  tasks: "engram#9"
+  apply-progress: "engram#10"
+  verify-report: "engram#11"

@@ -1,0 +1,26 @@
+meta {
+  name: Complete Note
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/notes/{{noteId}}/complete
+  body: none
+  auth: none
+}
+
+tests {
+  test("should return 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("should return completed note", function() {
+    expect(res.body.completed).to.equal(true);
+  });
+
+  test("should preserve note data", function() {
+    expect(res.body.id).to.be.a('string');
+    expect(res.body.title).to.be.a('string');
+  });
+}

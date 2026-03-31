@@ -1,0 +1,33 @@
+meta {
+  name: Search Notes
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/notes?search=groceries
+  body: none
+  auth: none
+}
+
+params:query {
+  search: groceries
+}
+
+tests {
+  test("should return 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("should return an array", function() {
+    expect(res.body).to.be.an('array');
+  });
+
+  test("results should match search term in title or content", function() {
+    const term = "groceries".toLowerCase();
+    res.body.forEach(note => {
+      const matches = note.title.toLowerCase().includes(term) || note.content.toLowerCase().includes(term);
+      expect(matches).to.equal(true);
+    });
+  });
+}

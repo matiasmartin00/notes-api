@@ -1,0 +1,31 @@
+meta {
+  name: Filter Completed Notes
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/notes?completed=true
+  body: none
+  auth: none
+}
+
+params:query {
+  completed: true
+}
+
+tests {
+  test("should return 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("should return an array", function() {
+    expect(res.body).to.be.an('array');
+  });
+
+  test("all notes should be completed", function() {
+    res.body.forEach(note => {
+      expect(note.completed).to.equal(true);
+    });
+  });
+}
